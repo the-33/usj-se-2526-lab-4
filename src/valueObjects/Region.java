@@ -3,7 +3,7 @@ package valueObjects;
 import java.nio.file.Path;
 import java.util.Optional;
 
-import valueObjects.repositories.Admin1CodesRegionRepository;
+import valueObjects.repositories.GeoNamesRegionRepository;
 
 public final class Region 
 {
@@ -11,7 +11,7 @@ public final class Region
     public final String name;
     public final Country country;
 
-    private static final RegionRepository defaultRepo = new Admin1CodesRegionRepository(Path.of("data/geonames/admin1CodesASCII.txt"));
+    private static final RegionRepository defaultRepo = new GeoNamesRegionRepository(Path.of("data/geonames/admin1CodesASCII.txt"));
 
     private Region(String code, String name, Country country)
     {

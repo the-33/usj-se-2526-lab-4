@@ -15,12 +15,28 @@ public final class City
 
     private static final CityRepository defaultRepo;
 
+    /*
+     *  Hay 3 opciones para el repositorio de ciudades (el segundo path del constructor de GeoNamesCityRepository):
+     * 
+     *  cities1000.txt      -> lista con todas las ciudades del mundo de mas de 1000 habitantes 
+     *                         (el menos costoso pero deja muchas ciudades fuera)
+     * 
+     *  cities500.txt       -> lista con todas las ciudades del mundo de mas de 500 habitantes 
+     *                         (balance entre coste y cobertura del total de ciudades mundiales)
+     * 
+     *  allCountries.txt    -> lista de TODAS las ciudades, aldeas, pueblos, localidades, etc. del mundo
+     *                         (EXAGERADAMENTE COMPLETO, habria que implementar un cribado para usar este de manera eficiente)
+     *                         NOTA: al ser un archivo tan grande GitHub no me dejaria pushearlo, por lo que 
+     *                         en el archivo allCountries.txt de este proyecto simplemente esta este enlace:
+     *                         https://download.geonames.org/export/dump/allCountries.zip
+     */
+
     static
     {
         try{
             defaultRepo = new GeoNamesCityRepository(
         Path.of("data/geonames/admin1CodesASCII.txt"), 
-        Path.of("data/geonames/cities500.txt"));
+        Path.of("data/geonames/cities500.txt")); 
         }
         catch (IOException e)
         {

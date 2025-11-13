@@ -13,12 +13,12 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 
-public final class Admin1CodesRegionRepository implements Region.RegionRepository {
+public final class GeoNamesRegionRepository implements Region.RegionRepository {
 
     private final Map<String, Region.RegionRecord> byCode = new HashMap<>();
     private final Map<String, Region.RegionRecord> byName = new HashMap<>();
 
-    public Admin1CodesRegionRepository(Path file) {
+    public GeoNamesRegionRepository(Path file) {
         try {
             load(file);
         } catch (IOException e) {
